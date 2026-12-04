@@ -3,6 +3,7 @@ import SwiftUI
 
 struct SettingsView: View {
     @AppStorage(PrefKey.historySize) private var historySize = HistorySize.standard
+    @AppStorage(PrefKey.keepHistory) private var keepHistory = false
 
     @State private var launchAtLogin = SMAppService.mainApp.status == .enabled
 
@@ -14,7 +15,22 @@ struct SettingsView: View {
                 }
                 .pickerStyle(.segmented)
                 .onChange(of: historySize) {
-                    HistoryStore.shared.trim()
+                    HistoryStore.shared.applySettings()
+                }
+                Toggle("Keep history after quitting", isOn: $keepHistory)
+                    .onChange(of: keepHistory) {
+                        HistoryStore.shared.applySettings()
+                    }
+                // Two Text values rather than one with two strings, so both get translated.
+                (keepHistory
+                    ? Text("Saved on this Mac, in a file in Application Support.")
+                    : Text("Kept in memory only, and forgotten when Clipboard quits."))
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
+                LabeledContent("Copied texts") {
+                    Button("Clear History") {
+                        HistoryStore.shared.clear()
+                    }
                 }
             }
 

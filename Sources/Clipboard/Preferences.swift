@@ -2,6 +2,7 @@ import Foundation
 
 enum PrefKey {
     static let historySize = "historySize"
+    static let keepHistory = "keepHistory"
 }
 
 // How many texts the history keeps.
