@@ -7,8 +7,7 @@ struct ClipboardApp: App {
 
     var body: some Scene {
         MenuBarExtra {
-            Text(store.clips.first?.preview ?? "No copied text yet")
-                .padding(14)
+            HistoryView(store: store)
         } label: {
             Image(systemName: "list.clipboard")
                 .accessibilityLabel("Clipboard")
