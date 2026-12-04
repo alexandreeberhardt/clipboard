@@ -1,0 +1,19 @@
+/* French translations of the interface. Keys are the English strings used in the code. */
+
+"No copied text yet" = "Aucun texte copié";
+"Copy some text and it shows up here." = "Copiez du texte, il apparaîtra ici.";
+"Search" = "Rechercher";
+"No matches" = "Aucun résultat";
+"now" = "à l'instant";
+"Clear History" = "Effacer l'historique";
+"Settings…" = "Réglages…";
+"Quit Clipboard" = "Quitter Clipboard";
+"Clipboard Settings" = "Réglages de Clipboard";
+"History" = "Historique";
+"Texts kept" = "Textes gardés";
+"Keep history after quitting" = "Garder l'historique après avoir quitté";
+"Saved on this Mac, in a file in Application Support." = "Enregistré sur ce Mac, dans un fichier du dossier Application Support.";
+"Kept in memory only, and forgotten when Clipboard quits." = "Gardé en mémoire seulement, et oublié quand vous quittez Clipboard.";
+"Copied texts" = "Textes copiés";
+"General" = "Général";
+"Open at login" = "Ouvrir au démarrage";
