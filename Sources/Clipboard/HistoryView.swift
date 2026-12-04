@@ -1,25 +1,50 @@
 import SwiftUI
 
-// The panel: one row per copied text, newest first. A click copies the text back and closes the panel.
+// The panel: a search field, then one row per copied text, newest first.
+// A click copies the text back and closes the panel.
 struct HistoryView: View {
     @ObservedObject var store: HistoryStore
 
+    @State private var query = ""
+    @FocusState private var isSearchFocused: Bool
     @Environment(\.dismiss) private var dismiss
 
     private let rowHeight: CGFloat = 26
     private let visibleRows = 12
+
+    private var results: [Clip] {
+        let words = query.split(whereSeparator: \.isWhitespace)
+        guard !words.isEmpty else { return store.clips }
+        return store.clips.filter { clip in
+            words.allSatisfy { clip.text.localizedStandardContains($0) }
+        }
+    }
 
     var body: some View {
         VStack(spacing: 0) {
             if store.clips.isEmpty {
                 emptyState
             } else {
-                list(store.clips)
+                searchField
+                Divider()
+                if results.isEmpty {
+                    Text("No matches")
+                        .font(.system(size: 13))
+                        .foregroundStyle(.secondary)
+                        .frame(maxWidth: .infinity)
+                        .padding(.vertical, 16)
+                } else {
+                    list(results)
+                }
                 Divider()
                 footer
             }
         }
         .frame(width: 340)
+        .onAppear {
+            query = ""
+            isSearchFocused = true
+        }
         .onKeyPress(.escape) {
             dismiss()
             return .handled
@@ -42,6 +67,25 @@ struct HistoryView: View {
             .padding(6)
         }
         .frame(height: CGFloat(min(clips.count, visibleRows)) * rowHeight + 12)
+    }
+
+    // Typing filters the list at once; Return copies the first match.
+    private var searchField: some View {
+        HStack(spacing: 6) {
+            Image(systemName: "magnifyingglass")
+                .foregroundStyle(.secondary)
+            TextField("Search", text: $query)
+                .textFieldStyle(.plain)
+                .focused($isSearchFocused)
+                .onSubmit {
+                    if let first = results.first { select(first) }
+                }
+        }
+        .font(.system(size: 13))
+        .padding(.horizontal, 8)
+        .frame(height: 28)
+        .background(RoundedRectangle(cornerRadius: 7, style: .continuous).fill(Color.primary.opacity(0.06)))
+        .padding(10)
     }
 
     private var footer: some View {
